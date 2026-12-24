@@ -23,9 +23,9 @@ gettext.bindtextdomain("flatpakref-installer", "/usr/share/locale")
 gettext.textdomain("flatpakref-installer")
 _ = gettext.gettext
 
-def print_help():
-    print(_("USAGE:") + " flatpakref-installer file.flatpakref")
-    print("       flatpakref-installer flatpak+https://example.com/file.flatpakref")
+def get_usage():
+    return _("USAGE:") + " flatpakref-installer file.flatpakref\n" + \
+        "       flatpakref-installer flatpak+https://example.com/file.flatpakref"
 
 def mimetype_is_flatpakref(filename):
     args = ['/usr/bin/xdg-mime', 'query', 'filetype', filename]
@@ -70,7 +70,15 @@ def check_args(args):
     if len(args) != 2 or parse_location(args[1]) is None:
         print(_("ERROR:") + " " + _("invalid arguments"))
         print()
-        print_help()
+        print(get_usage())
+        # there is usually no visible terminal when started from a desktop
+        if Gtk.init_check([])[0]:
+            dialog = Gtk.MessageDialog(message_type=Gtk.MessageType.ERROR,
+                buttons=Gtk.ButtonsType.CLOSE,
+                text=_("ERROR:") + " " + _("invalid arguments"))
+            dialog.format_secondary_text(get_usage())
+            dialog.run()
+            dialog.destroy()
         sys.exit(1)
 
 def flatpak_search(app_id, remote):

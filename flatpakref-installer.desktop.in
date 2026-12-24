@@ -1,6 +1,6 @@
 [Desktop Entry]
 _Name=Flatpak Installer
-Exec=flatpakref-installer %U
+Exec=flatpakref-installer %u
 Terminal=false
 Type=Application
 Icon=applications-system
