@@ -8,6 +8,7 @@ from gi.repository import Gtk, GLib, Pango, Vte
 import subprocess
 import sys
 import os
+from urllib.parse import urlsplit, unquote
 
 # Internationalization
 import locale
@@ -20,6 +21,7 @@ _ = gettext.gettext
 
 def print_help():
     print(_("USAGE:") + " flatpakref-installer file.flatpakref")
+    print("       flatpakref-installer flatpak+https://example.com/file.flatpakref")
 
 def mimetype_is_flatpakref(filename):
     args = ['/usr/bin/xdg-mime', 'query', 'filetype', filename]
@@ -31,8 +33,37 @@ def mimetype_is_flatpakref(filename):
         return True
     return False
 
+def is_url(location):
+    return location.startswith('https://')
+
+def parse_location(arg):
+    """
+    Convert the command line argument to something that flatpak can install
+    from: an https:// URL or the absolute path of a local file. Returns None
+    if the argument doesn't point to a flatpakref file.
+    """
+    try:
+        parts = urlsplit(arg)
+    except ValueError:
+        return None
+    scheme = parts.scheme
+    if scheme in ('flatpak+https', 'https'):
+        if not parts.netloc or not parts.path.endswith('.flatpakref'):
+            return None
+        # The user is asked to trust the address, so don't accept anything
+        # that could disguise it, like https://flathub.org@example.com/
+        if '@' in parts.netloc or not arg.isascii() or not arg.isprintable():
+            return None
+        return parts._replace(scheme='https').geturl()
+    # desktop environments may pass local files as file:// URIs
+    if scheme == 'file':
+        arg = unquote(parts.path)
+    if not arg.endswith('.flatpakref'):
+        return None
+    return os.path.abspath(arg)
+
 def check_args(args):
-    if len(args) != 2 or not args[1].endswith('.flatpakref'):
+    if len(args) != 2 or parse_location(args[1]) is None:
         print(_("ERROR:") + " " + _("invalid arguments"))
         print()
         print_help()
@@ -153,6 +184,20 @@ class FlatpakrefInstaller:
         self.window_confirm_cancel.hide()
 
     #
+    # Install confirmation window (only for links)
+    #
+    def on_button_confirm_install_cancel_clicked(self, widget, data=None):
+        self.gtk_main_quit()
+
+    def on_button_confirm_install_install_clicked(self, widget, data=None):
+        self.window_confirm_install.hide()
+        self.start_installation()
+
+    def on_window_confirm_install_delete_event(self, widget, event):
+        self.gtk_main_quit()
+        return True
+
+    #
     # Success window
     #
     def on_button_success_exit_clicked(self, widget, data=None):
@@ -163,7 +208,7 @@ class FlatpakrefInstaller:
         return True
 
 
-    def __init__(self, flatpakref_file):
+    def __init__(self, location):
         builder = Gtk.Builder()
         builder.set_translation_domain("flatpakref-installer")
         if os.path.exists('flatpakref-installer.ui'):
@@ -189,17 +234,38 @@ class FlatpakrefInstaller:
 
         self.window_confirm_cancel = builder.get_object('window_confirm_cancel')
 
+        self.window_confirm_install = \
+            builder.get_object('window_confirm_install')
+        self.label_confirm_install = \
+            builder.get_object('label_confirm_install')
+
         self.window_success = builder.get_object('window_success')
 
         builder.connect_signals(self)
 
-        if not flatpakref_is_valid(flatpakref_file):
+        self.location = location
+
+        # Any website can link to a flatpakref, so ask before installing.
+        # Remote files are downloaded and validated by flatpak itself.
+        if is_url(location):
+            self.label_confirm_install.set_text(
+                _("Do you want to install the Flatpak from this address?") + \
+                        "\n\n" + location + "\n\n" + \
+                        _("Only continue if you trust its source."))
+            builder.get_object('button_confirm_install_cancel').grab_focus()
+            self.window_confirm_install.show()
+            return
+
+        if not flatpakref_is_valid(location):
             self.label_error.set_text(
                 _("The Flatpak reference file is not valid.") + \
                         " " + _("Installation cannot be completed."))
             self.window_error.show()
             return
 
+        self.start_installation()
+
+    def start_installation(self):
         # Show vte window
         self.vte_term = Vte.Terminal()
         self.box_vte.add(self.vte_term)
@@ -210,7 +276,7 @@ class FlatpakrefInstaller:
         self.vte_term.show()
         self.window_install.show()
         args = ['/usr/bin/flatpak', 'install', '-y', '--reinstall',
-            '--or-update', flatpakref_file]
+            '--or-update', '--from', self.location]
         self.vte_term.spawn_async(
             Vte.PtyFlags.DEFAULT, # Pty Flags
             os.environ['HOME'], # Working DIR
@@ -227,6 +293,6 @@ class FlatpakrefInstaller:
 
 if __name__ == "__main__":
     check_args(sys.argv)
-    app = FlatpakrefInstaller(os.path.abspath(sys.argv[1]))
+    app = FlatpakrefInstaller(parse_location(sys.argv[1]))
     #app.vte_term.show()
     Gtk.main()

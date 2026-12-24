@@ -7,7 +7,8 @@ lighter alternative.
 
 For now, included are:
 * **flatpakref-installer**: a tool that allows to open a Flatpak reference
-file (.flatpakref) and install the respective flatpak.
+file (.flatpakref) and install the respective flatpak. It also handles
+`flatpak+https://` links, like the ones used by Flathub.
 
 # Translations
 
