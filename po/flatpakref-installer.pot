@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-26 11:45+0300\n"
+"POT-Creation-Date: 2026-12-24 22:38+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: src/flatpakref-installer.ui:45
+#: src/flatpakref-installer.ui:45 src/flatpakref-installer.ui:230
 msgid "Cancel"
 msgstr ""
 
@@ -54,42 +54,58 @@ msgid "Are you sure you want to cancel the installation of this Flatpak?"
 msgstr ""
 
 #: src/flatpakref-installer.ui:213
+msgid "Install Flatpak?"
+msgstr ""
+
+#: src/flatpakref-installer.ui:244
+msgid "Install"
+msgstr ""
+
+#: src/flatpakref-installer.ui:308
 msgid "Flatpak Installation Error"
 msgstr ""
 
-#: src/flatpakref-installer.ui:231 src/flatpakref-installer.ui:310
+#: src/flatpakref-installer.ui:327 src/flatpakref-installer.ui:406
 msgid "Exit"
 msgstr ""
 
-#: src/flatpakref-installer.ui:351
+#: src/flatpakref-installer.ui:447
 msgid "Flatpak installation was successful."
 msgstr ""
 
-#: src/flatpakref-installer.py:22
+#: src/flatpakref-installer.py:23
 msgid "USAGE:"
 msgstr ""
 
-#: src/flatpakref-installer.py:36
+#: src/flatpakref-installer.py:67
 msgid "ERROR:"
 msgstr ""
 
-#: src/flatpakref-installer.py:36
+#: src/flatpakref-installer.py:67
 msgid "invalid arguments"
 msgstr ""
 
-#: src/flatpakref-installer.py:133
+#: src/flatpakref-installer.py:168
 msgid "There was an error while installing the Flatpak."
 msgstr ""
 
-#: src/flatpakref-installer.py:134 src/flatpakref-installer.py:195
+#: src/flatpakref-installer.py:169 src/flatpakref-installer.py:262
 msgid "Installation cannot be completed."
 msgstr ""
 
-#: src/flatpakref-installer.py:135
+#: src/flatpakref-installer.py:170
 msgid "Error code:"
 msgstr ""
 
-#: src/flatpakref-installer.py:194
+#: src/flatpakref-installer.py:252
+msgid "Do you want to install the Flatpak from this address?"
+msgstr ""
+
+#: src/flatpakref-installer.py:254
+msgid "Only continue if you trust its source."
+msgstr ""
+
+#: src/flatpakref-installer.py:261
 msgid "The Flatpak reference file is not valid."
 msgstr ""
 
