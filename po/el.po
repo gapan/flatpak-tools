@@ -2,102 +2,119 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # gapan <vlahavas@gmail.com>, 2022
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-26 11:45+0300\n"
+"POT-Creation-Date: 2026-12-24 22:45+0200\n"
 "PO-Revision-Date: 2022-05-13 18:36+0000\n"
 "Last-Translator: gapan <vlahavas@gmail.com>, 2022\n"
 "Language-Team: Greek (https://www.transifex.com/gapan/teams/137470/el/)\n"
+"Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: el\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/flatpakref-installer.ui:91
+msgid "A simple installer for .flatpakref files"
+msgstr "Ένα απλό πρόγραμμα εγκατάστασης αρχείων .flatpakref"
+
+#: src/flatpakref-installer.ui:30
+msgid "About"
+msgstr "Περί"
+
+#: src/flatpakref-installer.ui:194
+msgid "Are you sure you want to cancel the installation of this Flatpak?"
+msgstr ""
+"Είστε σίγουροι ότι επιθυμείτε να ακυρώσετε την εγκατάσταση του Flatpak;"
+
+#: src/flatpakref-installer.ui:46 src/flatpakref-installer.ui:232
+msgid "Cancel"
+msgstr "Άκυρο"
+
+#: src/flatpakref-installer.ui:117
+msgid "Cancel Flatpak installation?"
+msgstr "Ακύρωση της εγκατάστασης του Flatpak;"
+
+#: src/flatpakref-installer.ui:153
+msgid "Cancel Installation"
+msgstr "Ακύρωση της εγκατάστασης"
+
+#: src/flatpakref-installer.ui:139
+msgid "Continue Installation"
+msgstr "Συνέχεια της εγκατάστασης"
+
+#: src/flatpakref-installer.py:254
+msgid "Do you want to install the Flatpak from this address?"
+msgstr "Επιθυμείτε να εγκαταστήσετε το Flatpak από αυτήν τη διεύθυνση;"
+
+#: src/flatpakref-installer.py:71 src/flatpakref-installer.py:78
+msgid "ERROR:"
+msgstr "ΣΦΑΛΜΑ:"
+
+#: src/flatpakref-installer.py:173
+msgid "Error code:"
+msgstr "Κωδικός σφάλματος:"
+
+#: src/flatpakref-installer.ui:329 src/flatpakref-installer.ui:408
+msgid "Exit"
+msgstr "Έξοδος"
+
+#: src/flatpakref-installer.ui:310
+msgid "Flatpak Installation Error"
+msgstr "Σφάλμα κατά την εγκατάσταση του Flatpak"
+
+#: flatpakref-installer.desktop.in.h:1
+msgid "Flatpak Installer"
+msgstr "Εγκαταστάτης Flatpak"
+
+#: src/flatpakref-installer.ui:449
+msgid "Flatpak installation was successful."
+msgstr "Η εγκατάσταση του Flatpak ήταν επιτυχημένη"
+
+#: src/flatpakref-installer.ui:246
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+#: src/flatpakref-installer.ui:215
+msgid "Install Flatpak?"
+msgstr "Εγκατάσταση του Flatpak;"
+
+#: src/flatpakref-installer.py:150 src/flatpakref-installer.py:172
+#: src/flatpakref-installer.py:264
+msgid "Installation cannot be completed."
+msgstr "Η εγκατάσταση δεν μπορεί να ολοκληρωθεί."
 
 #: src/flatpakref-installer.ui:7
 msgid "Installing Flatpak..."
 msgstr "Γίνεται εγκατάσταση του Flatpak..."
 
-#: src/flatpakref-installer.ui:29
-msgid "About"
-msgstr "Περί"
+#: src/flatpakref-installer.py:256
+msgid "Only continue if you trust its source."
+msgstr "Συνεχίστε μόνο αν εμπιστεύεστε την προέλευσή του."
 
-#: src/flatpakref-installer.ui:45
-msgid "Cancel"
-msgstr "Άκυρο"
-
-#: src/flatpakref-installer.ui:90
-msgid "A simple installer for .flatpakref files"
-msgstr "Ένα απλό πρόγραμμα εγκατάστασης αρχείων .flatpakref"
-
-#: src/flatpakref-installer.ui:92
-msgid "translator-credits"
-msgstr "Γιώργος Βλαχάβας <vlahavas@gmail.com>"
-
-#: src/flatpakref-installer.ui:116
-msgid "Cancel Flatpak installation?"
-msgstr "Ακύρωση της εγκατάστασης του Flatpak;"
-
-#: src/flatpakref-installer.ui:137
-msgid "Continue Installation"
-msgstr "Συνέχεια της εγκατάστασης"
-
-#: src/flatpakref-installer.ui:151
-msgid "Cancel Installation"
-msgstr "Ακύρωση της εγκατάστασης"
-
-#: src/flatpakref-installer.ui:192
-msgid "Are you sure you want to cancel the installation of this Flatpak?"
-msgstr ""
-"Είστε σίγουροι ότι επιθυμείτε να ακυρώσετε την εγκατάσταση του Flatpak;"
-
-#: src/flatpakref-installer.ui:213
-msgid "Flatpak Installation Error"
-msgstr "Σφάλμα κατά την εγκατάσταση του Flatpak"
-
-#: src/flatpakref-installer.ui:231 src/flatpakref-installer.ui:310
-msgid "Exit"
-msgstr "Έξοδος"
-
-#: src/flatpakref-installer.ui:351
-msgid "Flatpak installation was successful."
-msgstr "Η εγκατάσταση του Flatpak ήταν επιτυχημένη"
-
-#: src/flatpakref-installer.py:22
-msgid "USAGE:"
-msgstr "ΧΡΗΣΗ:"
-
-#: src/flatpakref-installer.py:36
-msgid "ERROR:"
-msgstr "ΣΦΑΛΜΑ:"
-
-#: src/flatpakref-installer.py:36
-msgid "invalid arguments"
-msgstr "Μη έγκυροι παράμετροι"
-
-#: src/flatpakref-installer.py:133
-msgid "There was an error while installing the Flatpak."
-msgstr "Υπήρξε ένα σφάλμα κατά την εγκατάσταση του Flatpak."
-
-#: src/flatpakref-installer.py:134 src/flatpakref-installer.py:195
-msgid "Installation cannot be completed."
-msgstr "Η εγκατάσταση δεν μπορεί να ολοκληρωθεί."
-
-#: src/flatpakref-installer.py:135
-msgid "Error code:"
-msgstr "Κωδικός σφάλματος:"
-
-#: src/flatpakref-installer.py:194
+#: src/flatpakref-installer.py:263
 msgid "The Flatpak reference file is not valid."
 msgstr "Το αρχείο αναφοράς Flatpak δεν είναι έγκυρο."
 
-#: flatpakref-installer.desktop.in.h:1
-msgid "Flatpak Installer"
-msgstr "Εγκαταστάτης Flatpak"
+#: src/flatpakref-installer.py:149 src/flatpakref-installer.py:171
+msgid "There was an error while installing the Flatpak."
+msgstr "Υπήρξε ένα σφάλμα κατά την εγκατάσταση του Flatpak."
+
+#: src/flatpakref-installer.py:27
+msgid "USAGE:"
+msgstr "ΧΡΗΣΗ:"
+
+#: src/flatpakref-installer.py:71 src/flatpakref-installer.py:78
+msgid "invalid arguments"
+msgstr "Μη έγκυροι παράμετροι"
+
+#: src/flatpakref-installer.ui:93
+msgid "translator-credits"
+msgstr "Γιώργος Βλαχάβας <vlahavas@gmail.com>"

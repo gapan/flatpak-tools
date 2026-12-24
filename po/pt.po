@@ -2,102 +2,121 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # gapan <vlahavas@gmail.com>, 2022
 # Hugo Carvalho <hugokarvalho@hotmail.com>, 2022
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-26 11:45+0300\n"
+"POT-Creation-Date: 2026-12-24 22:45+0200\n"
 "PO-Revision-Date: 2022-05-13 18:36+0000\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>, 2022\n"
-"Language-Team: Portuguese (https://www.transifex.com/gapan/teams/137470/pt/)\n"
+"Language-Team: Portuguese (https://www.transifex.com/gapan/teams/137470/"
+"pt/)\n"
+"Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: pt\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
+
+#: src/flatpakref-installer.ui:91
+msgid "A simple installer for .flatpakref files"
+msgstr "Um instalador simples para ficheiros .flatpakref"
+
+#: src/flatpakref-installer.ui:30
+msgid "About"
+msgstr "Acerca"
+
+#: src/flatpakref-installer.ui:194
+msgid "Are you sure you want to cancel the installation of this Flatpak?"
+msgstr "Tem a certeza de que quer cancelar a instalação deste Flatpak?"
+
+#: src/flatpakref-installer.ui:46 src/flatpakref-installer.ui:232
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/flatpakref-installer.ui:117
+msgid "Cancel Flatpak installation?"
+msgstr "Cancelar a instalação Flatpak?"
+
+#: src/flatpakref-installer.ui:153
+msgid "Cancel Installation"
+msgstr "Cancelar a instalação"
+
+#: src/flatpakref-installer.ui:139
+msgid "Continue Installation"
+msgstr "Continuar a instalação"
+
+#: src/flatpakref-installer.py:254
+msgid "Do you want to install the Flatpak from this address?"
+msgstr "Quer instalar o Flatpak a partir deste endereço?"
+
+#: src/flatpakref-installer.py:71 src/flatpakref-installer.py:78
+msgid "ERROR:"
+msgstr "ERRO:"
+
+#: src/flatpakref-installer.py:173
+msgid "Error code:"
+msgstr "Código de erro:"
+
+#: src/flatpakref-installer.ui:329 src/flatpakref-installer.ui:408
+msgid "Exit"
+msgstr "Sair"
+
+#: src/flatpakref-installer.ui:310
+msgid "Flatpak Installation Error"
+msgstr "Erro de instalação Flatpak"
+
+#: flatpakref-installer.desktop.in.h:1
+msgid "Flatpak Installer"
+msgstr "Instalador Flatpak"
+
+#: src/flatpakref-installer.ui:449
+msgid "Flatpak installation was successful."
+msgstr "A instalação do Flatpak foi bem sucedida."
+
+#: src/flatpakref-installer.ui:246
+msgid "Install"
+msgstr "Instalar"
+
+#: src/flatpakref-installer.ui:215
+msgid "Install Flatpak?"
+msgstr "Instalar o Flatpak?"
+
+#: src/flatpakref-installer.py:150 src/flatpakref-installer.py:172
+#: src/flatpakref-installer.py:264
+msgid "Installation cannot be completed."
+msgstr "A instalação não pode ser concluída."
 
 #: src/flatpakref-installer.ui:7
 msgid "Installing Flatpak..."
 msgstr "A instalar Flatpak..."
 
-#: src/flatpakref-installer.ui:29
-msgid "About"
-msgstr "Acerca"
+#: src/flatpakref-installer.py:256
+msgid "Only continue if you trust its source."
+msgstr "Continue apenas se confiar na sua origem."
 
-#: src/flatpakref-installer.ui:45
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: src/flatpakref-installer.ui:90
-msgid "A simple installer for .flatpakref files"
-msgstr "Um instalador simples para ficheiros .flatpakref"
-
-#: src/flatpakref-installer.ui:92
-msgid "translator-credits"
-msgstr "Hugo Carvalho <hugokarvalho@hotmail.com>"
-
-#: src/flatpakref-installer.ui:116
-msgid "Cancel Flatpak installation?"
-msgstr "Cancelar a instalação Flatpak?"
-
-#: src/flatpakref-installer.ui:137
-msgid "Continue Installation"
-msgstr "Continuar a instalação"
-
-#: src/flatpakref-installer.ui:151
-msgid "Cancel Installation"
-msgstr "Cancelar a instalação"
-
-#: src/flatpakref-installer.ui:192
-msgid "Are you sure you want to cancel the installation of this Flatpak?"
-msgstr "Tem a certeza de que quer cancelar a instalação deste Flatpak?"
-
-#: src/flatpakref-installer.ui:213
-msgid "Flatpak Installation Error"
-msgstr "Erro de instalação Flatpak"
-
-#: src/flatpakref-installer.ui:231 src/flatpakref-installer.ui:310
-msgid "Exit"
-msgstr "Sair"
-
-#: src/flatpakref-installer.ui:351
-msgid "Flatpak installation was successful."
-msgstr "A instalação do Flatpak foi bem sucedida."
-
-#: src/flatpakref-installer.py:22
-msgid "USAGE:"
-msgstr "UTILIZAÇÃO:"
-
-#: src/flatpakref-installer.py:36
-msgid "ERROR:"
-msgstr "ERRO:"
-
-#: src/flatpakref-installer.py:36
-msgid "invalid arguments"
-msgstr "Argumentos inválidos"
-
-#: src/flatpakref-installer.py:133
-msgid "There was an error while installing the Flatpak."
-msgstr "Houve um erro durante a instalação do Flatpak."
-
-#: src/flatpakref-installer.py:134 src/flatpakref-installer.py:195
-msgid "Installation cannot be completed."
-msgstr "A instalação não pode ser concluída."
-
-#: src/flatpakref-installer.py:135
-msgid "Error code:"
-msgstr "Código de erro:"
-
-#: src/flatpakref-installer.py:194
+#: src/flatpakref-installer.py:263
 msgid "The Flatpak reference file is not valid."
 msgstr "O ficheiro de referência Flatpak não é válido."
 
-#: flatpakref-installer.desktop.in.h:1
-msgid "Flatpak Installer"
-msgstr "Instalador Flatpak"
+#: src/flatpakref-installer.py:149 src/flatpakref-installer.py:171
+msgid "There was an error while installing the Flatpak."
+msgstr "Houve um erro durante a instalação do Flatpak."
+
+#: src/flatpakref-installer.py:27
+msgid "USAGE:"
+msgstr "UTILIZAÇÃO:"
+
+#: src/flatpakref-installer.py:71 src/flatpakref-installer.py:78
+msgid "invalid arguments"
+msgstr "Argumentos inválidos"
+
+#: src/flatpakref-installer.ui:93
+msgid "translator-credits"
+msgstr "Hugo Carvalho <hugokarvalho@hotmail.com>"
