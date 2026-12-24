@@ -175,17 +175,21 @@ class FlatpakrefInstaller:
         self.window_confirm_cancel.hide()
         self.window_install.hide()
         self.vte_term.destroy()
-        # for some reason the child exit status is times 256 the actual one
         if status == 0:
             self.window_success.show()
         else:
             if self.installation_cancelled_by_user:
                 self.gtk_main_quit()
             else:
+                # status is a wait status, not an exit code
+                if os.WIFSIGNALED(status):
+                    code = 128 + os.WTERMSIG(status)
+                else:
+                    code = os.WEXITSTATUS(status)
                 self.label_error.set_text(
                     _("There was an error while installing the Flatpak.") + \
                             " " + _("Installation cannot be completed.") + \
-                            "\n\n" + _("Error code:") + " " + str(status))
+                            "\n\n" + _("Error code:") + " " + str(code))
                 self.window_error.show()
 
     #
