@@ -13,7 +13,11 @@ from urllib.parse import urlsplit, unquote
 # Internationalization
 import locale
 import gettext
-locale.setlocale(locale.LC_ALL, '')
+try:
+    locale.setlocale(locale.LC_ALL, '')
+except locale.Error:
+    # unsupported locale, continue with the default one
+    pass
 locale.bindtextdomain("flatpakref-installer", "/usr/share/locale")
 gettext.bindtextdomain("flatpakref-installer", "/usr/share/locale")
 gettext.textdomain("flatpakref-installer")
@@ -102,7 +106,7 @@ def flatpakref_is_valid(flatpakref_file):
     section_ok = False
     app_id = None
     remote = None
-    with open(flatpakref_file) as f:
+    with open(flatpakref_file, encoding='utf-8', errors='replace') as f:
         contents = f.readlines()
         for line in contents:
             line = line.strip()
