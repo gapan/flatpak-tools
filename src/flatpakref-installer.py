@@ -153,6 +153,18 @@ class FlatpakrefInstaller:
     def on_button_install_cancel_clicked(self, widget, data=None):
         self.window_confirm_cancel.show()
 
+    def on_vte_spawn_cb(self, terminal, pid, error, data=None):
+        if error is None:
+            return
+        # there is no child process, so child-exited is never emitted
+        self.window_confirm_cancel.hide()
+        self.window_install.hide()
+        self.label_error.set_text(
+            _("There was an error while installing the Flatpak.") + \
+                    " " + _("Installation cannot be completed.") + \
+                    "\n\n" + error.message)
+        self.window_error.show()
+
     def on_vte_child_exited_cb(self, terminal, status=None):
         self.box_vte.remove(self.vte_term)
         self.window_install.hide()
@@ -286,7 +298,7 @@ class FlatpakrefInstaller:
             None, None, # Child Setup
             GLib.MAXINT, # Timeout (-1 for indefinitely)
             None, # Cancellable
-            None, # Callback
+            self.on_vte_spawn_cb, # Callback
             None # User Data
         )
 
