@@ -232,11 +232,12 @@ class FlatpakrefInstaller:
     def __init__(self, location):
         builder = Gtk.Builder()
         builder.set_translation_domain("flatpakref-installer")
-        if os.path.exists('flatpakref-installer.ui'):
-            builder.add_from_file('flatpakref-installer.ui')
-        elif os.path.exists('/usr/share/flatpak-tools/flatpakref-installer.ui'):
-            builder.add_from_file(
-                '/usr/share/flatpak-tools/flatpakref-installer.ui')
+        # Use the .ui file next to the script when running from the source tree
+        ui_file = os.path.join(os.path.dirname(os.path.realpath(__file__)),
+            'flatpakref-installer.ui')
+        if not os.path.exists(ui_file):
+            ui_file = '/usr/share/flatpak-tools/flatpakref-installer.ui'
+        builder.add_from_file(ui_file)
         self.window_main = builder.get_object('window_main')
 
         self.label_name = builder.get_object('label_name')
