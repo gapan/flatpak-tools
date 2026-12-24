@@ -105,7 +105,6 @@ def flatpakref_is_valid(flatpakref_file):
         return False
     section_ok = False
     app_id = None
-    remote = None
     with open(flatpakref_file, encoding='utf-8', errors='replace') as f:
         contents = f.readlines()
         for line in contents:
@@ -117,9 +116,7 @@ def flatpakref_is_valid(flatpakref_file):
             if section_ok:
                 if line.startswith('Name='):
                     app_id = line.partition('=')[2]
-                elif line.startswith('SuggestRemoteName='):
-                    remote = line.partition('=')[2]
-    if not section_ok or app_id == None or remote == None:
+    if not section_ok or app_id is None:
         return False
     return True
 
