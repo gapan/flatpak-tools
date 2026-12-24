@@ -81,33 +81,6 @@ def check_args(args):
             dialog.destroy()
         sys.exit(1)
 
-def flatpak_search(app_id, remote):
-    args = ['/usr/bin/flatpak', 'search',
-        '--columns=name:f,description:f,application:f,version:f,remotes:f',
-        app_id]
-    process = subprocess.Popen(args, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE)
-    output = process.communicate()[0].decode('utf8').splitlines()
-    status = process.returncode
-    d = None
-    found = False
-    if status == 0:
-        for line in output:
-            line = line.strip()
-            try:
-                name, description, res_app_id, version, res_remote = line.split('\t')
-                found = True
-            except ValueError:
-                found = False
-        if found and res_app_id == app_id and res_remote == remote:
-            d = {'name': name,
-                 'remote': remote,
-                 'app_id': app_id,
-                 'description': description,
-                 'version': version}
-            return True, d
-    return False, d
-
 def flatpakref_is_valid(flatpakref_file):
     if not mimetype_is_flatpakref(flatpakref_file):
         return False
@@ -251,12 +224,6 @@ class FlatpakrefInstaller:
         if not os.path.exists(ui_file):
             ui_file = '/usr/share/flatpak-tools/flatpakref-installer.ui'
         builder.add_from_file(ui_file)
-        self.window_main = builder.get_object('window_main')
-
-        self.label_name = builder.get_object('label_name')
-        self.label_description = builder.get_object('label_description')
-        self.label_app_id = builder.get_object('label_app_id')
-        self.label_version = builder.get_object('label_version')
 
         self.window_about=builder.get_object('window_about')
 
@@ -329,5 +296,4 @@ class FlatpakrefInstaller:
 if __name__ == "__main__":
     check_args(sys.argv)
     app = FlatpakrefInstaller(parse_location(sys.argv[1]))
-    #app.vte_term.show()
     Gtk.main()

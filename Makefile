@@ -1,6 +1,4 @@
-PREFIX ?= /usr/local
 DESTDIR ?= /
-PACKAGE_LOCALE_DIR ?= /usr/share/locale
 
 .PHONY: all
 all: mo desktop
