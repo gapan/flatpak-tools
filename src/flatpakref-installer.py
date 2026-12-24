@@ -171,6 +171,7 @@ class FlatpakrefInstaller:
 
     def on_vte_child_exited_cb(self, terminal, status=None):
         self.box_vte.remove(self.vte_term)
+        self.window_confirm_cancel.hide()
         self.window_install.hide()
         self.vte_term.destroy()
         # for some reason the child exit status is times 256 the actual one
