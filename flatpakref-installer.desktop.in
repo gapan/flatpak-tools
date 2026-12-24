@@ -4,6 +4,6 @@ Exec=flatpakref-installer %u
 Terminal=false
 Type=Application
 Icon=applications-system
-Categories=Application;System;
+Categories=System;
 MimeType=application/vnd.flatpak.ref;x-scheme-handler/flatpak+https;
 NoDisplay=true
