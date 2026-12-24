@@ -153,6 +153,10 @@ class FlatpakrefInstaller:
     def on_button_install_cancel_clicked(self, widget, data=None):
         self.window_confirm_cancel.show()
 
+    def on_window_install_delete_event(self, widget, event):
+        self.window_confirm_cancel.show()
+        return True
+
     def on_vte_spawn_cb(self, terminal, pid, error, data=None):
         if error is None:
             return
@@ -194,6 +198,10 @@ class FlatpakrefInstaller:
 
     def on_button_confirm_cancel_continue_clicked(self, widget, data=None):
         self.window_confirm_cancel.hide()
+
+    def on_window_confirm_cancel_delete_event(self, widget, event):
+        self.window_confirm_cancel.hide()
+        return True
 
     #
     # Install confirmation window (only for links)

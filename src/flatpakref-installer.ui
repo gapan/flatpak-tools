@@ -9,6 +9,7 @@
     <property name="icon-name">applications-system</property>
     <property name="type-hint">dialog</property>
     <property name="deletable">False</property>
+    <signal name="delete-event" handler="on_window_install_delete_event" swapped="no"/>
     <child internal-child="vbox">
       <object class="GtkBox" id="box_vte">
         <property name="can-focus">False</property>
@@ -123,6 +124,7 @@
     <property name="urgency-hint">True</property>
     <property name="deletable">False</property>
     <property name="transient-for">window_install</property>
+    <signal name="delete-event" handler="on_window_confirm_cancel_delete_event" swapped="no"/>
     <child internal-child="vbox">
       <object class="GtkBox">
         <property name="can-focus">False</property>
