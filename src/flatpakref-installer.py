@@ -106,6 +106,10 @@ class FlatpakrefInstaller:
     def on_button_error_exit_clicked(self, widget, data=None):
         self.gtk_main_quit()
 
+    def on_window_error_delete_event(self, widget, event):
+        self.gtk_main_quit()
+        return True
+
     #
     # Installation window (main window) signals
     #
@@ -194,6 +198,7 @@ class FlatpakrefInstaller:
                 _("The Flatpak reference file is not valid.") + \
                         " " + _("Installation cannot be completed."))
             self.window_error.show()
+            return
 
         # Show vte window
         self.vte_term = Vte.Terminal()
