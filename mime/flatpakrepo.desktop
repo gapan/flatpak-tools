@@ -2,6 +2,6 @@
 Type=MimeType
 MimeType=application/vnd.flatpak.repo
 Icon=text-plain
-Patterns=*.flatpakref;
+Patterns=*.flatpakrepo;
 
 Comment=Flatpak repository file
